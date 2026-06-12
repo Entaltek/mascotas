@@ -1,0 +1,314 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #1A1A2E;
+  font-family: 'Press Start 2P', monospace;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.speech-bubble {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  border: 3px solid #C8A8D8;
+  border-radius: 16px;
+  padding: 12px 16px;
+  max-width: 280px;
+  font-size: 8px;
+  line-height: 1.8;
+  color: #1A1A2E;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 50;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: #C8A8D8;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: rgba(255,255,255,0.95);
+  z-index: 1;
+}
+
+.speech-bubble.hidden {
+  opacity: 0;
+}
+
+.xp-bar-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 100;
+}
+
+.xp-bar-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 5px;
+  border: 1px solid rgba(255,255,255,0.2);
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #C8A8D8, #A8D8C8);
+  border-radius: 5px;
+  transition: width 0.5s ease;
+}
+
+.xp-label {
+  font-size: 7px;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+  white-space: nowrap;
+}
+
+.mood-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  backdrop-filter: blur(4px);
+}
+
+.mood-modal {
+  padding: 24px;
+  text-align: center;
+  max-width: 320px;
+  width: 90%;
+}
+
+.mood-modal h2 {
+  font-size: 10px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.mood-modal p {
+  font-size: 7px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 20px;
+  line-height: 1.8;
+}
+
+.mood-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mood-btn {
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+  padding: 14px 8px;
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mood-btn:hover, .mood-btn:active {
+  background: rgba(255,255,255,0.3);
+  border-color: #C8A8D8;
+  transform: scale(1.05);
+}
+
+.mood-btn .emoji {
+  font-size: 28px;
+}
+
+.timer-panel {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  z-index: 100;
+  transition: transform 0.3s ease;
+}
+
+.timer-panel.collapsed {
+  transform: translateX(-50%) translateY(calc(100% - 36px));
+}
+
+.timer-tab {
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.timer-tab-bar {
+  width: 48px;
+  height: 4px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 2px;
+}
+
+.timer-content {
+  padding: 16px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.timer-display {
+  font-size: 24px;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+  letter-spacing: 4px;
+}
+
+.timer-display.running {
+  color: #A8D8C8;
+}
+
+.timer-btn {
+  background: rgba(200,168,216,0.4);
+  border: 2px solid #C8A8D8;
+  border-radius: 8px;
+  padding: 10px 20px;
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.timer-btn:hover, .timer-btn:active {
+  background: rgba(200,168,216,0.7);
+  transform: scale(1.05);
+}
+
+.timer-sessions {
+  font-size: 7px;
+  color: rgba(255,255,255,0.6);
+}
+
+.settings-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  z-index: 110;
+  color: #fff;
+  transition: background 0.2s;
+}
+
+.settings-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.settings-panel-popup {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  width: 260px;
+  padding: 16px;
+  z-index: 110;
+}
+
+.settings-input {
+  width: 100%;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 6px;
+  padding: 8px;
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  margin-top: 8px;
+  outline: none;
+}
+
+.settings-input:focus {
+  border-color: #C8A8D8;
+}
+
+.settings-label {
+  font-size: 7px;
+  color: rgba(255,255,255,0.8);
+}
+
+.settings-save-btn {
+  margin-top: 10px;
+  width: 100%;
+  background: rgba(200,168,216,0.4);
+  border: 1px solid #C8A8D8;
+  border-radius: 6px;
+  padding: 8px;
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  cursor: pointer;
+}
+
+.level-flash {
+  animation: levelFlash 0.6s ease;
+}
+
+@keyframes levelFlash {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(3) hue-rotate(30deg); }
+  100% { filter: brightness(1); }
+}
